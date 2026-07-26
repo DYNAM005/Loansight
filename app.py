@@ -22,6 +22,7 @@ from pathlib import Path
 import joblib
 import pandas as pd
 from flask import Flask, jsonify, request
+from flask_cors import CORS
 
 import sys
 sys.path.append(str(Path(__file__).resolve().parent / "src"))
@@ -30,7 +31,8 @@ from preprocess import ALL_FEATURES, NUMERIC_FEATURES, CATEGORICAL_FEATURES, com
 # --------------------------------------------------------------------------
 # App & logging setup
 # --------------------------------------------------------------------------
-app = Flask(__name__)CORS(app)
+app = Flask(__name__)
+CORS(app)
 
 logging.basicConfig(
     level=logging.INFO,
