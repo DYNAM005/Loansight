@@ -14,6 +14,7 @@ Run:
     python app.py
 """
 
+from flask_cors import CORS
 import logging
 import os
 from pathlib import Path
@@ -29,7 +30,7 @@ from preprocess import ALL_FEATURES, NUMERIC_FEATURES, CATEGORICAL_FEATURES, com
 # --------------------------------------------------------------------------
 # App & logging setup
 # --------------------------------------------------------------------------
-app = Flask(__name__)
+app = Flask(__name__)CORS(app)
 
 logging.basicConfig(
     level=logging.INFO,
