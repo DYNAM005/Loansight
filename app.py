@@ -140,7 +140,19 @@ def risk_band(probability: float) -> str:
 # --------------------------------------------------------------------------
 # Routes
 # --------------------------------------------------------------------------
-@app.route("/health", methods=["GET"])
+@app.route("/", methods=["GET"])
+def index():
+    return jsonify({
+        "service": "LoanSight — Loan Risk Prediction API",
+        "status": "running",
+        "endpoints": {
+            "GET /health": "Liveness and model status check",
+            "GET /model-info": "Metadata about the loaded model",
+            "POST /predict": "Single loan risk prediction",
+            "POST /predict/batch": "Batch predictions (list of applications)",
+        },
+        "docs": "See README.md in the GitHub repo for request/response schemas",
+    }), 200@app.route("/health", methods=["GET"])
 def health():
     try:
         bundle = load_model()
